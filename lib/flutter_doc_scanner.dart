@@ -1,29 +1,34 @@
 import 'package:flutter/foundation.dart';
 import 'flutter_doc_scanner_platform_interface.dart';
+import 'utils/scanner_mode_enum.dart';
 
 class FlutterDocScanner {
   Future<String?> getPlatformVersion() {
     return FlutterDocScannerPlatform.instance.getPlatformVersion();
   }
 
-  Future<dynamic> getScanDocuments({int page = 4}) {
+  Future<dynamic> getScanDocuments({
+    int page = 4,
+    ScannerMode mode = ScannerMode.full,
+  }) {
     return FlutterDocScannerPlatform.instance.getScanDocuments(page);
   }
 
-  Future<dynamic> getScannedDocumentAsImages({int page = 4}) {
+  Future<dynamic> getScannedDocumentAsImages({int page = 4, ScannerMode mode = ScannerMode.full,}) {
     return FlutterDocScannerPlatform.instance.getScannedDocumentAsImages(page);
   }
 
-  Future<dynamic> getScannedDocumentAsPdf({int page = 4}) {
+  Future<dynamic> getScannedDocumentAsPdf({int page = 4, ScannerMode mode = ScannerMode.full,}) {
     return FlutterDocScannerPlatform.instance.getScannedDocumentAsPdf(page);
   }
 
-  Future<dynamic> getScanDocumentsUri({int page = 4}) {
+  Future<dynamic> getScanDocumentsUri({int page = 4, ScannerMode mode = ScannerMode.full,}) {
     if (defaultTargetPlatform == TargetPlatform.android) {
       return FlutterDocScannerPlatform.instance.getScanDocumentsUri(page);
     } else {
       return Future.error(
-          "Currently, this feature is supported only on Android Platform");
+        "Currently, this feature is supported only on Android Platform",
+      );
     }
   }
 }

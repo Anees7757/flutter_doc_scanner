@@ -1,3 +1,4 @@
+import 'package:flutter_doc_scanner/utils/scanner_mode_enum.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'flutter_doc_scanner_method_channel.dart';
@@ -27,19 +28,23 @@ abstract class FlutterDocScannerPlatform extends PlatformInterface {
     throw UnimplementedError('platformVersion() has not been implemented.');
   }
 
-  Future<dynamic> getScanDocuments([int page = 4]) {
+  Future<dynamic> getScanDocuments(
+      [int page = 4, ScannerMode mode = ScannerMode.full]) {
     throw UnimplementedError('ScanDocuments() has not been implemented.');
   }
 
-  Future<dynamic> getScannedDocumentAsImages([int page = 4]) {
+  Future<dynamic> getScannedDocumentAsImages(
+      [int page = 4, ScannerMode mode = ScannerMode.full]) {
     throw UnimplementedError('ScanDocuments() has not been implemented.');
   }
 
-  Future<dynamic> getScannedDocumentAsPdf([int page = 4]) {
+  Future<dynamic> getScannedDocumentAsPdf(
+      [int page = 4, ScannerMode mode = ScannerMode.full]) {
     throw UnimplementedError('ScanDocuments() has not been implemented.');
   }
 
-  Future<dynamic> getScanDocumentsUri([int page = 4]) {
+  Future<dynamic> getScanDocumentsUri(
+      [int page = 4, ScannerMode mode = ScannerMode.full]) {
     throw UnimplementedError('ScanDocuments() has not been implemented.');
   }
 }

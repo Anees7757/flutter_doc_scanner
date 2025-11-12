@@ -4,6 +4,7 @@
 // ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html show window;
 
+import 'package:flutter_doc_scanner/utils/scanner_mode_enum.dart';
 import 'package:flutter_web_plugins/flutter_web_plugins.dart';
 
 import 'flutter_doc_scanner_platform_interface.dart';
@@ -25,13 +26,15 @@ class FlutterDocScannerWeb extends FlutterDocScannerPlatform {
   }
 
   @override
-  Future<String?> getScanDocuments([int page = 5]) async {
+  Future<String?> getScanDocuments(
+      [int page = 5, ScannerMode mode = ScannerMode.full]) async {
     final data = html.window.navigator.userAgent;
     return data;
   }
 
   @override
-  Future<String?> getScanDocumentsUri([int page = 5]) async {
+  Future<String?> getScanDocumentsUri(
+      [int page = 5, ScannerMode mode = ScannerMode.full]) async {
     final data = html.window.navigator.userAgent;
     return data;
   }
